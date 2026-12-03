@@ -3,12 +3,13 @@
     var RATES = { 'Senior Citizen': 0.30, 'With Disc. Card': 0.20, 'Employee Disc.': 0.15, 'No Discount': 0 };
     var $ = function (id) { return document.getElementById(id); };
     var f = {
-        search: $('search'), select: $('product-select'), name: $('item-name'), qty: $('quantity'),
+        search: $('search'), select: $('category-select'), name: $('item-name'), qty: $('quantity'),
         price: $('price'), disc: $('discount-amount'), net: $('discounted-amount'),
         tqty: $('total-quantity'), tdisc: $('total-discount'), tnet: $('total-discounted'),
         cash: $('cash-given'), change: $('change'), msg: $('pos-msg')
     };
     var items = document.querySelectorAll('.pos-item');
+    var groups = document.querySelectorAll('.pos-group');
     var radios = document.querySelectorAll('input[name="discount"]');
     var lastSaleId = null;   // sale_id of the sale just saved (used by Update)
     var active = f.cash;     // field the keypad types into
@@ -70,7 +71,6 @@
     function selectProduct(name, price) {
         f.name.value = name;
         f.price.value = price;
-        f.select.value = name;
         items.forEach(function (it) { it.classList.toggle('selected', it.dataset.name === name); });
         say('', true);
         show();
@@ -80,19 +80,24 @@
     items.forEach(function (it) {
         it.addEventListener('click', function () { selectProduct(it.dataset.name, it.dataset.price); });
     });
-    f.select.addEventListener('change', function () {
-        var o = f.select.options[f.select.selectedIndex];
-        if (o.value) { selectProduct(o.value, o.dataset.price); }
-    });
+    // Shows the pictures for the chosen category (or all categories when only a search is typed).
     function filterProducts() {
-        var q = f.search.value.toLowerCase();
-        items.forEach(function (it) { it.hidden = it.dataset.name.toLowerCase().indexOf(q) === -1; });
-        for (var i = 1; i < f.select.options.length; i++) {
-            f.select.options[i].hidden = f.select.options[i].value.toLowerCase().indexOf(q) === -1;
-        }
+        var cat = f.select.value, q = f.search.value.toLowerCase(), shown = 0;
+        var browsing = cat !== '' || q !== '';
+        items.forEach(function (it) {
+            var match = browsing && (cat === '' || it.dataset.cat === cat) &&
+                        it.dataset.name.toLowerCase().indexOf(q) !== -1;
+            it.hidden = !match;
+            if (match) { shown++; }
+        });
+        groups.forEach(function (g) { g.hidden = !g.querySelector('.pos-item:not([hidden])'); });
+        $('pos-hint').hidden = browsing;
+        $('pos-empty').hidden = !(browsing && shown === 0);
     }
+    f.select.addEventListener('change', filterProducts);
     f.search.addEventListener('input', filterProducts);
     $('btn-search').addEventListener('click', filterProducts);
+    filterProducts();   // start with no products and the "Select a category" message
 
     f.qty.addEventListener('input', show);
     radios.forEach(function (r) { r.addEventListener('change', show); });
@@ -138,8 +143,8 @@
         f.qty.value = '1';
         f.select.value = '';
         radios.forEach(function (r) { r.checked = false; });
-        items.forEach(function (it) { it.classList.remove('selected'); it.hidden = false; });
-        for (var i = 1; i < f.select.options.length; i++) { f.select.options[i].hidden = false; }
+        items.forEach(function (it) { it.classList.remove('selected'); });
+        filterProducts();
         lastSaleId = null;
         say('', true);
     });

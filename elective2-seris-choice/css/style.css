@@ -104,9 +104,10 @@ button:hover { background: var(--accent-dark); }
 }
 
 /* ===== Admin layout + sidebar ===== */
-.layout { display: flex; min-height: 100vh; font-family: Arial, sans-serif; }
+.layout { display: flex; min-height: 100vh; padding-left: 240px; font-family: Arial, sans-serif; }
 
-.sidebar { width: 240px; background: #1f2a44; color: #fff; flex-shrink: 0; }
+.sidebar { position: fixed; top: 0; left: 0; z-index: 10; width: 240px; height: 100vh;
+           overflow-y: auto; background: #1f2a44; color: #fff; }
 .sidebar-brand { padding: 24px 20px; font-size: 20px; font-weight: bold;
                  border-bottom: 1px solid rgba(255, 255, 255, 0.15); }
 .sidebar-nav a { display: block; padding: 12px 20px; color: #cfd6e6;
@@ -121,19 +122,25 @@ button:hover { background: var(--accent-dark); }
 .main-area h1 { margin: 0 0 8px; font-size: 40px; color: #1f2a44; }
 .tagline { margin: 0; font-size: 18px; color: #5b6477; }
 
-@media (max-width: 700px) {
-    .layout { flex-direction: column; }
-    .sidebar { width: 100%; }
-}
-
-/* ===== Employee Registration  ===== */
-.reg-title {
+/* Shared page heading (Registration, Payroll, POS). Same look as the old Registration title. */
+h1.page-title {
+    margin: 0 0 8px;
     text-align: center;
     font-family: 'Rockwell Extra Bold', 'Rockwell', 'Arial Black', Georgia, serif;
     font-weight: 800;
-    font-size: 1.9rem;
-    margin: 0 0 20px;
+    font-size: 40px;
+    letter-spacing: normal;
+    color: #1f2a44;
 }
+.pay-area h1.page-title,
+.pos-area h1.page-title { margin-bottom: 16px; }
+
+@media (max-width: 700px) {
+    .layout { flex-direction: column; padding-left: 0; }
+    .sidebar { position: static; width: 100%; height: auto; overflow-y: visible; }
+}
+
+/* ===== Employee Registration  ===== */
 .reg-form { width: 100%; }
 .reg-heading { font-size: 1rem; font-weight: 700; margin: 0 0 8px; }
 
@@ -212,22 +219,15 @@ button:hover { background: var(--accent-dark); }
     .reg-row { grid-template-columns: 1fr !important; }
     .reg-top { flex-direction: column; }
     .reg-top-fields { width: 100%; }
-    .reg-title { font-size: 1.4rem; }
+}
+@media (max-width: 700px) {
+    h1.page-title { font-size: 1.6rem; }
 }
 /* ===== End Employee Registration ===== */
 
 /* ===== Payroll ===== */
-.pay-area { flex: 1; padding: 20px; background: #f4f6fa; overflow-x: auto; }
-.pay-card { max-width: 900px; margin: 0 auto; background: #fff; padding: 24px 32px 32px; border: 1px solid #e3e3e3; }
-
-.pay-title {
-    text-align: center;
-    font-family: 'Algerian', 'Rockwell Extra Bold', 'Arial Black', Georgia, serif;
-    font-weight: 800;
-    font-size: 2.4rem;
-    letter-spacing: 1px;
-    margin: 0 0 24px;
-}
+.pay-area { flex: 1; min-width: 0; padding: 24px; background: #f4f6fa; overflow-x: auto; }
+.pay-card { width: 100%; }
 .pay-heading { font-size: 1rem; font-weight: 700; margin: 20px 0 10px; text-transform: uppercase; }
 .pay-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
 .pay-col { min-width: 0; }
@@ -274,8 +274,6 @@ button:hover { background: var(--accent-dark); }
 
 @media (max-width: 700px) {
     .pay-grid { grid-template-columns: 1fr; }
-    .pay-card { padding: 16px; }
-    .pay-title { font-size: 1.6rem; }
 }
 /* ===== End Payroll ===== */
 
@@ -312,12 +310,6 @@ button:hover { background: var(--accent-dark); }
 
 /* ===== POS ===== */
 .pos-area { flex: 1; min-width: 0; padding: 20px 24px; background: #fff; }
-.pos-title {
-    margin: 0 0 16px; text-align: center; color: #111;
-    font-family: 'Algerian', 'Rockwell Extra Bold', 'Arial Black', Georgia, serif;
-    font-weight: 800; font-size: 2.4rem; letter-spacing: 1px;
-}
-
 .pos-cats { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
 .pos-cat {
     padding: 6px 16px; font-size: 0.85rem; color: #dc3545; background: #fff;
@@ -337,8 +329,8 @@ button:hover { background: var(--accent-dark); }
     border: 1px solid #767676; border-radius: 3px; background: #fff;
 }
 .pos-find input { width: 170px; }
-.pos-find select { width: auto; min-width: 200px; }
-.pos-find option[hidden] { display: none; }
+.pos-find select { width: auto; min-width: 280px; }
+
 
 .pos-products { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px 12px; }
 .pos-item {
@@ -355,6 +347,9 @@ button:hover { background: var(--accent-dark); }
 .pos-item.selected img { outline: 3px solid #dc3545; }
 .pos-item-price { font-weight: 700; }
 .pos-empty { color: #5b6776; }
+
+.pos-group { margin-bottom: 18px; }
+.pos-cat-heading { margin: 0 0 8px; font-size: 0.95rem; font-weight: 700; color: #1f2a44; }
 
 .pos-bottom { display: grid; grid-template-columns: 2fr 3fr; gap: 24px; align-items: start; margin-top: 24px; }
 .pos-heading { margin: 0 0 10px; font-size: 0.9rem; font-weight: 700; }
@@ -403,7 +398,6 @@ button:hover { background: var(--accent-dark); }
 @media (max-width: 900px) {
     .pos-products { grid-template-columns: repeat(3, 1fr); }
     .pos-bottom { grid-template-columns: 1fr; }
-    .pos-title { font-size: 1.6rem; }
 }
 /* ===== End POS ===== */
 
@@ -462,4 +456,3 @@ button:hover { background: var(--accent-dark); }
     .ua-cols-5, .ua-cols-4 { grid-template-columns: 1fr; }
 }
 /* ===== End User Account ===== */
-

@@ -3,8 +3,8 @@ require_once __DIR__ . '/includes/auth.php';   // loads db.php ($conn) and block
 
 // Small gray avatar used when an employee has no photo.
 $avatar = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E"
-        . "%3Crect width='100' height='100' fill='%23e9e9e9'/%3E%3Ccircle cx='50' cy='38' r='20' fill='%23c8c8c8'/%3E"
-        . "%3Cellipse cx='50' cy='95' rx='34' ry='30' fill='%23c8c8c8'/%3E%3C/svg%3E";
+        . "%3Crect width='100' height='100' fill='%23FFFDF8'/%3E%3Ccircle cx='50' cy='38' r='20' fill='%23B4E4D6'/%3E"
+        . "%3Cellipse cx='50' cy='95' rx='34' ry='30' fill='%23B4E4D6'/%3E%3C/svg%3E";
 
 // Finds one employee (plus their user account, if any) by employee number.
 function find_employee(mysqli $conn, string $no): ?array
@@ -111,6 +111,7 @@ $h = fn($v) => htmlspecialchars((string)($v ?? ''), ENT_QUOTES, 'UTF-8');
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>User Account - SE-RI'S Choice</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/svg+xml" href="img/logo.svg">
 </head>
 <body>
 <div class="layout">

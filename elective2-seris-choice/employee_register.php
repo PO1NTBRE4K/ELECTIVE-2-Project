@@ -130,6 +130,7 @@ $countries = explode(';', "Afghanistan;Albania;Algeria;Andorra;Angola;Antigua an
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/svg+xml" href="img/logo.svg">
 </head>
 <body>
 <div class="layout">

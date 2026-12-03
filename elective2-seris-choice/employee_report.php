@@ -27,6 +27,7 @@ $stmt->close();
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Company Employee's List</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/svg+xml" href="img/logo.svg">
 </head>
 <body>
 <div class="layout">

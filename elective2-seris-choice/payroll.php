@@ -82,6 +82,7 @@ function inputField($label, $name, $readonly = false) {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Payroll - SE-RI'S Choice</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/svg+xml" href="img/logo.svg">
 </head>
 <body>
 <div class="layout">
@@ -103,9 +104,9 @@ function inputField($label, $name, $readonly = false) {
                                 <img src="<?= h($emp['picture_path']) ?>" alt="Employee photo">
                             <?php else: ?>
                                 <svg viewBox="0 0 100 100" aria-label="No photo">
-                                    <rect width="100" height="100" fill="#e9e9e9"/>
-                                    <circle cx="50" cy="38" r="20" fill="#777"/>
-                                    <path d="M12 100c0-26 16-38 38-38s38 12 38 38z" fill="#777"/>
+                                    <rect width="100" height="100" fill="#FFFDF8"/>
+                                    <circle cx="50" cy="38" r="20" fill="#B4E4D6"/>
+                                    <path d="M12 100c0-26 16-38 38-38s38 12 38 38z" fill="#B4E4D6"/>
                                 </svg>
                             <?php endif; ?>
                         </div>
@@ -180,7 +181,7 @@ function inputField($label, $name, $readonly = false) {
                         <div class="pay-actions">
                             <button type="button" id="btn-gross" class="pay-btn pay-blue">GROSS INCOME</button>
                             <button type="button" id="btn-net" class="pay-btn pay-blue">NET INCOME</button>
-                            <button type="submit" name="action" value="save" class="pay-btn pay-teal">SAVE</button>
+                            <button type="submit" name="action" value="save" class="pay-btn pay-save">SAVE</button>
                             <button type="submit" name="action" value="update" class="pay-btn pay-teal">UPDATE</button>
                             <a href="payroll.php" class="pay-btn pay-new">NEW</a>
                         </div>

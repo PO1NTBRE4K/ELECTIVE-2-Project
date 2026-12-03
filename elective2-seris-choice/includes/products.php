@@ -25,7 +25,7 @@ return [
     ]
 ),
 'perfumes' => array_map(
-    fn($n, $price) => ['name' => "Perfume $n", 'price' => $price, 'img' => "img/products/perfumes/perfume-$n.jpg"],
+    fn($n, $price) => ['name' => "Perfume $n", 'price' => $price, 'img' => "img/products/perfumes/Perfume-$n.jpg"],
     range(1, 24),
     // Prices in pesos, in order: Perfume 1 ... Perfume 24.
     [

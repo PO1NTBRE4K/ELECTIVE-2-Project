@@ -129,15 +129,13 @@ $countries = explode(';', "Afghanistan;Albania;Algeria;Andorra;Angola;Antigua an
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Employee Registration - SE-RI'S Choice</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <div class="layout">
     <?php include 'includes/sidebar.php'; ?>
     <main class="main-area">
-        <h1 class="reg-title">SE-RI`S EMPLOYEE PERSONAL INFORMATION</h1>
-
+       <h1 class="page-title">SE-RI`S EMPLOYEE PERSONAL INFORMATION</h1>
         <?php if ($success): ?>
             <div class="reg-msg reg-msg-ok"><?= htmlspecialchars($success) ?></div>
         <?php endif; ?>

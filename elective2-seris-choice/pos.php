@@ -54,9 +54,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 // ---- Page ----
-$cat = $_GET['cat'] ?? 'utensils';
-if (!isset($categories[$cat])) { $cat = 'utensils'; }
-$items = $products[$cat];
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -70,35 +67,36 @@ $items = $products[$cat];
 <div class="layout">
     <?php include __DIR__ . '/includes/sidebar.php'; ?>
     <main class="pos-area">
-        <h1 class="pos-title">SE-RI`S CHOICE STORE</h1>
-
-        <div class="pos-cats">
-            <?php foreach ($categories as $key => $label): ?>
-                <a class="pos-cat <?= $key === $cat ? 'active' : '' ?>" href="pos.php?cat=<?= h($key) ?>"><?= h($label) ?></a>
-            <?php endforeach; ?>
-        </div>
+        <h1 class="page-title">SE-RI`S CHOICE STORE</h1>
 
         <div class="pos-find">
             <button type="button" class="pos-search-btn" id="btn-search">SEARCH</button>
             <input type="text" id="search" placeholder="Search product" autocomplete="off">
-            <select id="product-select">
-                <option value="">---------------select product</option>
-                <?php foreach ($items as $p): ?>
-                    <option value="<?= h($p['name']) ?>" data-price="<?= h(number_format($p['price'], 2, '.', '')) ?>"><?= h($p['name']) ?></option>
+            <select id="category-select">
+                <option value="">---select category---</option>
+                <?php foreach ($categories as $key => $label): ?>
+                    <option value="<?= h($key) ?>"><?= h($label) ?></option>
                 <?php endforeach; ?>
             </select>
         </div>
 
-        <div class="pos-products">
-            <?php foreach ($items as $p): ?>
-                <button type="button" class="pos-item" data-name="<?= h($p['name']) ?>" data-price="<?= h(number_format($p['price'], 2, '.', '')) ?>">
-                    <img src="<?= h($p['picture']) ?>" alt="<?= h($p['name']) ?>">
-                    <span class="pos-item-name"><?= h($p['name']) ?></span>
-                    <span class="pos-item-price">&#8369;<?= h(number_format($p['price'], 2)) ?></span>
-                </button>
-            <?php endforeach; ?>
-        </div>
-        <?php if (!$items): ?><p class="pos-empty">No products in this category yet.</p><?php endif; ?>
+        <?php foreach ($categories as $key => $label): ?>
+            <?php $list = $products[$key] ?? []; if (!$list) { continue; } ?>
+            <section class="pos-group" data-cat="<?= h($key) ?>">
+                <h2 class="pos-cat-heading"><?= h($label) ?></h2>
+                <div class="pos-products">
+                    <?php foreach ($list as $p): ?>
+                        <button type="button" class="pos-item" data-cat="<?= h($key) ?>" data-name="<?= h($p['name']) ?>" data-price="<?= h(number_format($p['price'], 2, '.', '')) ?>">
+                            <img src="<?= h($p['picture'] ?? $p['img'] ?? '') ?>" alt="<?= h($p['name']) ?>">
+                            <span class="pos-item-name"><?= h($p['name']) ?></span>
+                            <span class="pos-item-price">&#8369;<?= h(number_format($p['price'], 2)) ?></span>
+                        </button>
+                    <?php endforeach; ?>
+                </div>
+            </section>
+        <?php endforeach; ?>
+        <p class="pos-empty" id="pos-hint">Select a category to see products.</p>
+        <p class="pos-empty" id="pos-empty" hidden>No products found</p>
 
         <div class="pos-bottom">
             <section>

@@ -88,7 +88,7 @@ function inputField($label, $name, $readonly = false) {
     <?php include __DIR__ . '/includes/sidebar.php'; ?>
     <main class="pay-area">
         <div class="pay-card">
-            <h1 class="pay-title">SE-RI`S CHOICE PAYROLL</h1>
+            <h1 class="page-title">SE-RI`S CHOICE PAYROLL</h1>
 
             <?php if ($msg): ?>
                 <div class="reg-msg <?= $msgOk ? 'reg-msg-ok' : 'reg-msg-error' ?>"><?= h($msg) ?></div>

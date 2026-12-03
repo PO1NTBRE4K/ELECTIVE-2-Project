@@ -75,7 +75,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <select id="category-select">
                 <option value="">---select category---</option>
                 <?php foreach ($categories as $key => $label): ?>
-                    <option value="<?= h($key) ?>"><?= h($label) ?></option>
+                    <option value="<?= h($key) ?>"<?= $key === 'utensils' ? ' selected' : '' ?>><?= h($label) ?></option>
                 <?php endforeach; ?>
             </select>
         </div>

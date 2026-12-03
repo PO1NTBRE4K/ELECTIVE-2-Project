@@ -93,9 +93,6 @@ function inputField($label, $name, $readonly = false) {
             <?php if ($msg): ?>
                 <div class="reg-msg <?= $msgOk ? 'reg-msg-ok' : 'reg-msg-error' ?>"><?= h($msg) ?></div>
             <?php endif; ?>
-            <div class="reg-msg reg-msg-error" id="formula-warning" hidden>
-                The payroll formula is not set yet. Regular deductions will show 0.00 until it is added to js/payroll.js.
-            </div>
 
             <form method="post" action="payroll.php" id="payroll-form" autocomplete="off">
                 <h2 class="pay-heading">EMPLOYEE BASIC INFO:</h2>

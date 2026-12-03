@@ -155,7 +155,8 @@ $countries = explode(';', "Afghanistan;Albania;Algeria;Andorra;Angola;Antigua an
                         <img id="preview" alt="Photo preview" hidden>
                         <span id="preview-empty">No photo</span>
                     </div>
-                    <input type="file" id="photo" name="photo" aria-label="Choose File" accept="image/jpeg,image/png,image/gif,image/webp">
+                    <input type="file" id="photo" name="photo" class="reg-file-input" accept="image/jpeg,image/png,image/gif,image/webp">
+                    <label for="photo" class="reg-file-btn">Choose file</label>
                 </div>
 
                 <div class="reg-panel reg-top-fields">

@@ -183,7 +183,27 @@ h1.page-title {
 .reg-top { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 20px; }
 .reg-top-fields { flex: 1; min-width: 0; margin-bottom: 0; }
 .reg-photo { width: 140px; flex: none; }
-.reg-photo input[type="file"] { width: 100%; margin-top: 8px; font-size: 0.8rem; }
+.reg-file-input {
+    position: absolute;
+    width: 1px; height: 1px;
+    opacity: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+}
+.reg-file-btn {
+    display: block;
+    margin-top: 8px;
+    padding: 5px 0;
+    text-align: center;
+    font-size: 0.8rem;
+    color: #333;
+    background: #f0f0f0;
+    border: 1px solid #888;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.reg-file-btn:hover { background: #e2e2e2; }
+.reg-file-input:focus-visible + .reg-file-btn { outline: 2px solid #0d6efd; outline-offset: 1px; }
 .reg-photo-box {
     width: 140px;
     aspect-ratio: 1 / 1;
@@ -198,18 +218,26 @@ h1.page-title {
 }
 .reg-photo-box img { width: 100%; height: 100%; object-fit: cover; }
 
-.reg-actions { display: flex; gap: 12px; justify-content: flex-start; }
+.reg-actions { display: flex; gap: 12px; justify-content: flex-start; align-items: center; }
 .reg-btn {
-    padding: 8px 28px;
+    width: 110px;
+    margin: 0;
+    padding: 8px 0;
     border-radius: 4px;
     font: inherit;
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: center;
     cursor: pointer;
     text-decoration: none;
     display: inline-block;
     box-sizing: border-box;
 }
 .reg-btn-save   { background: #0d6efd; color: #fff; border: 1px solid #0d6efd; }
+.reg-btn-save:hover { background: #0b5ed7; border-color: #0b5ed7; }
 .reg-btn-cancel { background: #fff; color: #333; border: 1px solid #888; }
+.reg-btn-cancel:hover { background: #f1f1f1; }
 
 .reg-msg { padding: 10px 14px; border-radius: 4px; margin-bottom: 16px; }
 .reg-msg-ok    { background: #dcfce7; color: #14532d; border: 1px solid #86efac; }
@@ -446,6 +474,11 @@ h1.page-title {
 .ua-btn-save:hover   { background: #0069d9; }
 .ua-btn-delete:hover { background: #e0a800; }
 .ua-btn-cancel:hover { background: #f1f1f1; }
+
+.ua-search { display: flex; gap: 6px; }
+.ua-search input { flex: 1; min-width: 0; }
+.ua-btn-search { flex: none; padding: 7px 16px; background: #dc3545; color: #fff; border: 1px solid #dc3545; }
+.ua-btn-search:hover { background: #bb2d3b; }
 
 @media (max-width: 900px) {
     .ua-top { flex-direction: column; align-items: stretch; }

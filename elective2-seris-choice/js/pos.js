@@ -80,13 +80,15 @@
     items.forEach(function (it) {
         it.addEventListener('click', function () { selectProduct(it.dataset.name, it.dataset.price); });
     });
-    // Shows the pictures for the chosen category (or all categories when only a search is typed).
+    // While something is typed in Search, matches from every category are shown as you type;
+    // with Search empty, the chosen category is shown.
     function filterProducts() {
-        var cat = f.select.value, q = f.search.value.toLowerCase(), shown = 0;
+        var cat = f.select.value, q = f.search.value.trim().toLowerCase(), shown = 0;
         var browsing = cat !== '' || q !== '';
         items.forEach(function (it) {
-            var match = browsing && (cat === '' || it.dataset.cat === cat) &&
-                        it.dataset.name.toLowerCase().indexOf(q) !== -1;
+            var match = browsing &&
+                        (q !== '' ? it.dataset.name.toLowerCase().indexOf(q) !== -1
+                                  : it.dataset.cat === cat);
             it.hidden = !match;
             if (match) { shown++; }
         });
@@ -94,10 +96,12 @@
         $('pos-hint').hidden = browsing;
         $('pos-empty').hidden = !(browsing && shown === 0);
     }
-    f.select.addEventListener('change', filterProducts);
+    f.select.addEventListener('change', function () { f.search.value = ''; filterProducts(); });
     f.search.addEventListener('input', filterProducts);
     $('btn-search').addEventListener('click', filterProducts);
-    filterProducts();   // start with no products and the "Select a category" message
+    var DEFAULT_CATEGORY = 'utensils';   // shown when the page loads
+    f.select.value = DEFAULT_CATEGORY;
+    filterProducts();
 
     f.qty.addEventListener('input', show);
     radios.forEach(function (r) { r.addEventListener('change', show); });
@@ -141,7 +145,7 @@
     $('btn-new').addEventListener('click', function () {
         [f.name, f.price, f.disc, f.net, f.tqty, f.tdisc, f.tnet, f.cash, f.change, f.search].forEach(function (el) { el.value = ''; });
         f.qty.value = '1';
-        f.select.value = '';
+        if (f.select.value === '') { f.select.value = DEFAULT_CATEGORY; }   // keep the category being viewed
         radios.forEach(function (r) { r.checked = false; });
         items.forEach(function (it) { it.classList.remove('selected'); });
         filterProducts();

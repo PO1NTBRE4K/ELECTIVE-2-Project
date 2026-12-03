@@ -168,7 +168,10 @@ $h = fn($v) => htmlspecialchars((string)($v ?? ''), ENT_QUOTES, 'UTF-8');
                             <option value="Inactive" <?= $status === 'Inactive' ? 'selected' : '' ?>>Inactive</option>
                         </select></div>
                     <div class="ua-field"><label for="employee_number">Employee Number</label>
-                        <input id="employee_number" name="employee_number" maxlength="20" value="<?= $h($no) ?>"></div>
+                        <div class="ua-search">
+                            <input id="employee_number" name="employee_number" maxlength="20" value="<?= $h($no) ?>">
+                            <button type="button" id="ua-search" class="ua-btn ua-btn-search">Search</button>
+                        </div></div>
                 </div>
 
                 <div class="ua-actions">
@@ -202,7 +205,7 @@ function clearEmployee() {                        // empties the read-only part 
 
 async function lookup() {
     const no = $('employee_number').value.trim();
-    if (no === '') { clearEmployee(); return; }
+    if (no === '') { clearEmployee(); showMsg('Enter an Employee Number to search.', 'error'); return; }
     try {
         const res = await fetch('user_account.php?lookup=' + encodeURIComponent(no));
         const d = await res.json();
@@ -220,7 +223,10 @@ async function lookup() {
     }
 }
 
-$('employee_number').addEventListener('blur', lookup);
+$('ua-search').addEventListener('click', lookup);
+$('employee_number').addEventListener('blur', () => {
+    if ($('employee_number').value.trim() !== '') { lookup(); }   // auto-load only when something is typed
+});
 $('employee_number').addEventListener('keydown', e => {
     if (e.key === 'Enter') { e.preventDefault(); lookup(); }   // Enter loads the employee, not submit
 });

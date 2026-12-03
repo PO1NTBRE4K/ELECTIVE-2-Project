@@ -10,7 +10,16 @@ return [
     fn($n) => ['name' => "LP Bag $n", 'price' => 0, 'img' => "img/products/bags/lp-bag-$n.jpg"],
     range(1, 24)
 ),
-    'perfumes' => [],
-    'lights'   => [],
-    'shoes'    => [],
+'perfumes' => array_map(
+    fn($n) => ['name' => "Perfume $n", 'price' => 0, 'img' => "img/products/perfumes/perfume-$n.jpg"],
+    range(1, 24)
+),
+'lights' => array_map(
+    fn($n) => ['name' => "Light $n", 'price' => 0, 'img' => "img/products/lights/light-$n.jpg"],
+    range(1, 24),
+),
+'shoes' => array_map(
+    fn($n) => ['name' => "Shoe $n", 'price' => 0, 'img' => "img/products/shoes/shoe-$n.jpg"],
+    range(1, 24),
+),
 ];
